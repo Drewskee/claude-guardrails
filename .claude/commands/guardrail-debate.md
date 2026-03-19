@@ -31,7 +31,7 @@ The theory that survives the cross-examination is the one worth acting on.
 
 Example:
 ```
-/guardrail-debate src/rate-limiter.ts
+/guardrail-debate app/rate-limiter.ts
 ```
 
 ## The Prompt to Use in Claude Code

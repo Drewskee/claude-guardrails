@@ -48,7 +48,7 @@ Step 2: If the score is below 7, use the prompt-refiner agent to rewrite it usin
 Step 3: Use the code-generator agent to produce code from the refined prompt.
 Step 4: Use the test-generator agent to write a test suite targeting every assumption in the generated code.
 
-Save the final code to src/ and the test suite to src/__tests__/
+Save the final code to app/ and the test suite to app/__tests__/
 Save a pipeline summary to ai/reviews/[descriptive-name]-pipeline.md
 
 ---
