@@ -44,11 +44,32 @@ Paste this exactly, swapping in your prompt:
 Run the full guardrail pipeline on this prompt: "[YOUR PROMPT HERE]"
 
 Step 1: Use the prompt-linter agent to audit it and return a score.
-Step 2: If the score is below 7, use the prompt-refiner agent to rewrite it using the linter's issues. If 7 or above, skip to step 3.
+
+Read the "Safe to generate:" field from the linter's report:
+  IF "Safe to generate: NO":
+    Display the full audit report.
+    Print: "Pipeline halted — score X/10 is below the 7/10 threshold."
+    Print: "Add the flagged constraints and re-run /guardrail."
+    STOP. Do not invoke any other agent. Do not proceed to step 2.
+
+  IF "Safe to generate: YES":
+    Continue to step 2.
+
+Step 2: Use the prompt-refiner agent to rewrite the prompt using the linter's issues.
 Step 3: Use the code-generator agent to produce code from the refined prompt.
 Step 4: Use the test-generator agent to write a test suite targeting every assumption in the generated code.
 
-Save the final code to src/ and the test suite to src/__tests__/
+After step 3, detect the component type from the original prompt and save automatically:
+- "search" or "input" in prompt → componentName=SearchInput, route=search-input
+- "table" or "data table" in prompt → componentName=DataTable, route=data-table
+
+Then do both of the following:
+1. Save the generated code to: app/components/optimized/{ComponentName}Optimized.tsx
+   (overwrite the existing placeholder — do not skip this step)
+2. In app/demos/{route}/page.tsx, update the REFINED_PROMPT constant:
+   Find the line:  const REFINED_PROMPT = ''
+   Replace with:   const REFINED_PROMPT = '{first sentence of the [Task] section from the refined prompt, escaped for a JS string — no line breaks}'
+
 Save a pipeline summary to ai/reviews/[descriptive-name]-pipeline.md
 
 ---

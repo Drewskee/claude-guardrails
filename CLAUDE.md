@@ -1,99 +1,193 @@
-# Trust But Verify — Guardrail Pipeline
+# claude-guardrails
 
 > AI increases speed. Guardrails preserve safety.
 
-This project demonstrates production-grade AI-assisted development using
-Claude Code sub-agents and agent teams as quality gates.
+This is a Claude Code sub-agent pipeline that automatically lints, refines,
+generates, and tests AI-assisted code. Every prompt goes through a quality
+gate before a single line of code is written.
+
+---
+
+## How This Works
+
+When you open Claude Code in this project, this file is read automatically.
+The agents and commands below are available immediately. You do not need to
+configure anything.
 
 ---
 
 ## The Pipeline
 
-Every piece of AI-generated code in this project must pass through
-the following stages **in order**:
+Every piece of AI-generated code in this project must pass through these
+stages in order. Never skip a stage.
 
 ```
-Raw Prompt
-    │
-    ▼
-[1] prompt-linter      → Score the prompt. Block if score < 7.
-    │
-    ▼
-[2] prompt-refiner     → Rewrite with constraints, anti-patterns blocked,
-    │                    assumption docs required.
-    ▼
-[3] code-generator     → Generate code WITH assumption + limitation docblock.
-    │
-    ▼
-[4] test-generator     → Write tests that target every declared assumption.
-    │
-    ▼  (optional but recommended for complex or security-sensitive code)
-[5] /guardrail-debate  → Agent team cross-examination. Three specialists
-                         debate and challenge each other's findings.
+Your Prompt
+     ↓
+[1] prompt-linter      Scores the prompt 1-10. Flags every missing constraint.
+     ↓                 Pipeline stops here if score is below 7.
+[2] prompt-refiner     Rewrites the prompt with constraints enforced,
+     ↓                 anti-patterns blocked, assumption docs required.
+[3] code-generator     Produces code with a full assumption and limitation
+     ↓                 block so QA knows exactly what to test.
+[4] test-generator     Writes tests targeting every declared assumption.
+     ↓                 Surfaces edge cases the code does not handle.
+[5] /guardrail-debate  Optional. Spawns an Agent Team of three specialists
+                       who challenge each other's findings in real time.
+                       Run this on any code touching auth, payments, or data.
 ```
 
 ---
 
-## Agents Available
+## Kick Off the Full Pipeline
 
-| Agent              | Trigger when...                                        |
-|--------------------|--------------------------------------------------------|
-| `prompt-linter`    | You have a raw prompt and need it audited              |
-| `prompt-refiner`   | The linter returned score < 7 or found issues          |
-| `code-generator`   | You have a refined, audited prompt ready to implement  |
-| `test-generator`   | Code has been generated and needs a test suite         |
+Run everything with one command:
 
-Run `/guardrail-debate` for adversarial agent team review.
+```
+/guardrail "your prompt here"
+```
+
+Example:
+
+```
+/guardrail "Write a rate limiter."
+```
+
+The command chains all four agents automatically and saves output to the
+correct folders. If the linter scores the prompt 7 or above, the refiner
+is skipped and generation starts immediately. You will be told either way.
+
+---
+
+## Run the Adversarial Debate
+
+```
+/guardrail-debate src/your-file.ts
+```
+
+Spawns three Agent Team specialists in parallel — security, performance,
+and correctness — who share findings and actively try to disprove each other.
+The finding that survives the debate is the one worth fixing.
+
+Requires Claude Code v2.1.32 or later with Agent Teams enabled:
+
+```bash
+export CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1
+```
+
+---
+
+## Agents
+
+| Agent | What it does |
+|-------|-------------|
+| `prompt-linter` | Audits a raw prompt and scores it 1-10 |
+| `prompt-refiner` | Rewrites a weak prompt into a production-grade spec |
+| `code-generator` | Generates code with assumption and limitation blocks |
+| `test-generator` | Writes tests that target every declared assumption |
+
+---
+
+## Commands
+
+| Command | What it does |
+|---------|-------------|
+| `/scaffold` | Generates a naive component via Claude and scaffolds the demo page |
+| `/lint` | Scores a prompt 1-10 and blocks or approves it — no code generated |
+| `/refine` | Scores a prompt and returns a production-ready rewrite — no code generated |
+| `/guardrail` | Runs all 4 pipeline stages from one prompt |
+| `/place` | Drops the optimized component into the demo page |
+| `/reset` | Restores all placeholders and clears generated output |
+| `/guardrail-debate` | Adversarial Agent Teams review on generated code |
+
+---
+
+## Demo Flow
+
+The full live demo sequence:
+
+```
+/reset                              ← clean slate
+/scaffold "Build a search input for members data."
+→ Claude generates the naive component from the raw prompt (model: naiveModel in settings.json)
+→ navigate to /demos/search-input — audience sees it immediately
+
+/lint "Build a search input for members data."
+→ LIVE: score 3-4/10 — audience sees exactly what's missing before code is written
+→ [refine the prompt on stage, adding the flagged constraints]
+
+/lint "[refined prompt]"
+→ LIVE: score 8/10 — approved, gate passes
+
+/guardrail "[refined prompt]"
+→ pipeline runs all 4 stages
+
+/place "SearchInput"
+→ optimized slot fills in, page hot-reloads live
+```
+
+The naive component is generated by the model set in `naiveModel` in `.claude/settings.json`
+using the raw, unrefined prompt — no hardcoded templates, no planted hints. The contrast is real.
 
 ---
 
 ## Folder Structure
 
 ```
-trust-but-verify/
-├── CLAUDE.md                        ← You are here (orchestration rules)
+claude-guardrails/
+├── CLAUDE.md                     ← You are here
+├── README.md                     ← Public-facing setup guide
 ├── .claude/
 │   ├── agents/
-│   │   ├── prompt-linter.md         ← Stage 1: Audit the prompt
-│   │   ├── prompt-refiner.md        ← Stage 2: Rewrite the prompt
-│   │   ├── code-generator.md        ← Stage 3: Generate code
-│   │   └── test-generator.md        ← Stage 4: Generate tests
-│   └── commands/
-│       └── guardrail-debate.md      ← Bonus: Agent Teams debate
+│   │   ├── prompt-linter.md      ← Stage 1
+│   │   ├── prompt-refiner.md     ← Stage 2
+│   │   ├── code-generator.md     ← Stage 3
+│   │   └── test-generator.md     ← Stage 4
+│   ├── commands/
+│   │   ├── scaffold.md           ← Demo: generates naive + comparison page
+│   │   ├── lint.md               ← Scores a prompt — blocks or approves, no codegen
+│   │   ├── refine.md             ← Scores + rewrites a prompt — returns valid prompt, no codegen
+│   │   ├── guardrail.md          ← Full pipeline command
+│   │   ├── guardrail-debate.md   ← Agent Teams debate command
+│   │   ├── place.md              ← Drops optimized component into demo page
+│   │   └── reset.md              ← Restores demo to clean state
+│   └── mcp/
+│       └── demo-scaffolder/
+│           └── index.ts          ← MCP server: generate_naive + reset_demo tools
 ├── ai/
-│   ├── prompts/                     ← Version-controlled prompts (Slide 6)
-│   │   └── example-rate-limiter.md
-│   └── reviews/                     ← Debate output lands here
-└── src/                             ← Generated code lives here
+│   ├── prompts/                  ← Version-controlled prompts live here
+│   └── reviews/                  ← Debate output is saved here
+└── app/
+    ├── components/
+    │   ├── naive/                ← Claude-generated (cleared on /reset)
+    │   └── optimized/            ← Pipeline output (placeholder until /guardrail)
+    ├── data/                     ← Static JSON fixtures (never modified)
+    └── demos/                    ← Side-by-side comparison pages
 ```
 
 ---
 
-## Rules (Enforced by CLAUDE.md)
+## Rules
 
-1. **Never generate code from a raw prompt.** Always run `prompt-linter` first.
-2. **Never ship code without a test suite.** `test-generator` is mandatory.
-3. **All prompts live in `ai/prompts/`.** Treat them as source code.
-4. **All code must include an assumption + limitation docblock.**
-   QA uses this block to write targeted tests.
-5. **Run `/guardrail-debate` for any code touching auth, payments, or data.**
-
----
-
-## Quick Start (Demo Workflow)
-
-```
-You: "I need a rate limiter. Use the prompt-linter agent on this prompt:
-     'Write a rate limiter.'"
-
-→ prompt-linter flags: no runtime, no storage strategy, no concurrency plan
-→ prompt-refiner rewrites with all constraints
-→ code-generator produces code with assumption block
-→ test-generator writes tests targeting every assumption
-→ /guardrail-debate runs 3-agent debate on the output
-```
+1. Never generate code from a raw prompt. Always run the linter first.
+2. Never ship code without a test suite. The test-generator is not optional.
+3. All prompts live in `ai/prompts/`. Treat them as source code.
+4. All generated code must include an assumption and limitation docblock.
+5. Run `/guardrail-debate` on any code touching auth, payments, or data.
 
 ---
 
-*This project is the live demo companion for the
-"Trust But Verify: Guardrails for AI-Assisted Code" talk.*
+## Why Prompts Live in Version Control
+
+A prompt is a specification. If it changes, the output changes. Storing
+prompts in `ai/prompts/` and committing them with Git means you can review
+prompt diffs in PRs, roll back a bad prompt, and see exactly what instruction
+produced what code.
+
+This is Slide 6 of the Trust But Verify talk made real.
+
+---
+
+@AGENTS.md
+
+*github.com/Drewskee/claude-guardrails*
