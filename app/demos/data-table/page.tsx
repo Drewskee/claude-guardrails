@@ -2,6 +2,7 @@ import DataTableNaive from '../../components/naive/DataTableNaive'
 import DataTableOptimized from '../../components/optimized/DataTableOptimized'
 
 const NAIVE_PROMPT = 'Build a data table for members data.'
+const REFINED_PROMPT = 'Build a sortable data table component with columns for full_name, party, chamber, and district, sourced from app/data/members-10.json, where full_name and party columns are sortable, de-duplicated by bioguide_id, with WCAG 2.1 AA keyboard and screen reader support.'
 
 export default function DataTableDemo() {
   return (
@@ -34,7 +35,7 @@ export default function DataTableDemo() {
               <span className="w-2.5 h-2.5 rounded-full bg-green-500 shrink-0" />
               <div>
                 <p className="text-sm font-semibold text-green-800">Optimized — Pipeline Output</p>
-                <p className="text-xs text-green-600 font-mono mt-0.5">refined by prompt-linter → prompt-refiner → code-generator</p>
+                <p className="text-xs text-green-600 font-mono mt-0.5">{REFINED_PROMPT ? `"${REFINED_PROMPT}"` : 'refined by prompt-linter → prompt-refiner → code-generator'}</p>
               </div>
             </div>
             <div className="p-5 grow overflow-auto">
