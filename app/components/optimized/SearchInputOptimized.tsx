@@ -1,11 +1,9 @@
-// This file is a placeholder — it will be overwritten by the guardrail pipeline.
+// Pipeline placeholder — run /guardrail to replace this with the optimized component.
 //
-// To generate the optimized version, run:
-//   /guardrail "Build a search input for Georgia congressional members.
-//    Filter by name, party, and chamber. Use local data from app/data/members-10.json.
-//    Debounce input at 300ms. Show loading state, empty state, and error state.
-//    Must be fully accessible (ARIA labels, keyboard navigation) and mobile responsive.
-//    No any types. Must include assumption and limitation docblock."
+// Suggested prompt:
+//   /guardrail "Run /scaffold first to get the suggested /guardrail prompt."
+//
+// Output will be saved to: app/components/optimized/SearchInputOptimized.tsx
 
 export default function SearchInputOptimized() {
   return (

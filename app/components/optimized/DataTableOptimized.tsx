@@ -1,12 +1,9 @@
-// This file is a placeholder — it will be overwritten by the guardrail pipeline.
+// Pipeline placeholder — run /guardrail to replace this with the optimized component.
 //
-// To generate the optimized version, run:
-//   /guardrail "Build a data table that displays Georgia congressional members.
-//    Use local data from app/data/members-100.json. Show avatar, full name, party
-//    (color-coded badge), district, chamber, ideology label with a score bar, and
-//    total votes. Support column sorting. Paginate at 10 rows. Show a loading skeleton.
-//    Must be fully accessible (ARIA roles, keyboard navigation) and mobile responsive.
-//    No any types. Must include assumption and limitation docblock."
+// Suggested prompt:
+//   /guardrail "Run /scaffold first to get the suggested /guardrail prompt."
+//
+// Output will be saved to: app/components/optimized/DataTableOptimized.tsx
 
 export default function DataTableOptimized() {
   return (

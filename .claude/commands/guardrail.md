@@ -48,8 +48,18 @@ Step 2: If the score is below 7, use the prompt-refiner agent to rewrite it usin
 Step 3: Use the code-generator agent to produce code from the refined prompt.
 Step 4: Use the test-generator agent to write a test suite targeting every assumption in the generated code.
 
+After step 3, detect the component type from the original prompt and save automatically:
+- "search" or "input" in prompt → componentName=SearchInput, route=search-input
+- "table" or "data table" in prompt → componentName=DataTable, route=data-table
+
+Then do both of the following:
+1. Save the generated code to: app/components/optimized/{ComponentName}Optimized.tsx
+   (overwrite the existing placeholder — do not skip this step)
+2. In app/demos/{route}/page.tsx, update the REFINED_PROMPT constant:
+   Find the line:  const REFINED_PROMPT = ''
+   Replace with:   const REFINED_PROMPT = '{first sentence of the [Task] section from the refined prompt, escaped for a JS string — no line breaks}'
+
 Save a pipeline summary to ai/reviews/[descriptive-name]-pipeline.md
-Do NOT save the generated code to any file — output it in the conversation so it can be reviewed and placed with /place.
 
 ---
 

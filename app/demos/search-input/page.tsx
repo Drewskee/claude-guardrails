@@ -2,6 +2,7 @@ import SearchInputNaive from '../../components/naive/SearchInputNaive'
 import SearchInputOptimized from '../../components/optimized/SearchInputOptimized'
 
 const NAIVE_PROMPT = 'Build a search input for members data.'
+const REFINED_PROMPT = ''
 
 export default function SearchInputDemo() {
   return (
@@ -23,7 +24,7 @@ export default function SearchInputDemo() {
                 <p className="text-xs text-red-600 font-mono mt-0.5">&quot;{NAIVE_PROMPT}&quot;</p>
               </div>
             </div>
-            <div className="p-5 grow">
+            <div className="p-5 grow overflow-auto">
               <SearchInputNaive />
             </div>
           </div>
@@ -34,10 +35,10 @@ export default function SearchInputDemo() {
               <span className="w-2.5 h-2.5 rounded-full bg-green-500 shrink-0" />
               <div>
                 <p className="text-sm font-semibold text-green-800">Optimized — Pipeline Output</p>
-                <p className="text-xs text-green-600 font-mono mt-0.5">refined by prompt-linter → prompt-refiner → code-generator</p>
+                <p className="text-xs text-green-600 font-mono mt-0.5 line-clamp-2">{REFINED_PROMPT ? `"${REFINED_PROMPT}"` : 'refined by prompt-linter → prompt-refiner → code-generator'}</p>
               </div>
             </div>
-            <div className="p-5 grow">
+            <div className="p-5 grow overflow-auto">
               <SearchInputOptimized />
             </div>
           </div>
