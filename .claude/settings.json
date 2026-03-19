@@ -1,7 +1,13 @@
 {
-    "model": "claude-sonnet-4-6",
-    "hideOnboarding": true,
-    "env": {
-        "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
+  "model": "claude-sonnet-4-6",
+  "hideOnboarding": true,
+  "env": {
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
+  },
+  "mcpServers": {
+    "demo-scaffolder": {
+      "command": "pnpm",
+      "args": ["exec", "tsx", ".claude/mcp/demo-scaffolder/index.ts"]
     }
+  }
 }

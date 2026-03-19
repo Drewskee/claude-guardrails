@@ -248,6 +248,28 @@ That is Trust But Verify in practice.
 
 ---
 
+## Demo Scaffolder MCP
+
+The `demo-scaffolder` MCP generates naive components and scaffolds side-by-side comparison pages so the pipeline output has somewhere to land.
+
+See [docs/mcp-demo-scaffolder.md](docs/mcp-demo-scaffolder.md) for full details.
+
+**Quick usage:**
+
+```
+generate_naive "Build a data table for members data."
+```
+
+Then run the pipeline:
+
+```
+/guardrail "Build a data table that displays Georgia congressional members..."
+```
+
+Navigate to `/demos/data-table` to see both components side by side.
+
+---
+
 ## Deploy on Vercel
 
 The fastest way to ship the Next.js app is [Vercel](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme). Connect your repo, and Vercel handles the rest.
