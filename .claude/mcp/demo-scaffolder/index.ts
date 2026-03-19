@@ -72,7 +72,7 @@ function detectComponent(prompt: string): ComponentConfig | null {
     return {
       componentName: 'DataTable',
       routeName: 'data-table',
-      dataFile: 'app/data/members-100.json',
+      dataFile: 'app/data/members-15.json',
       dataSchema: `{ data: Array<{
   bioguide_id: string
   full_name: string
@@ -194,7 +194,7 @@ export default function ${importBase}Demo() {
               <span className="w-2.5 h-2.5 rounded-full bg-green-500 shrink-0" />
               <div>
                 <p className="text-sm font-semibold text-green-800">Optimized — Pipeline Output</p>
-                <p className="text-xs text-green-600 font-mono mt-0.5 line-clamp-2">{REFINED_PROMPT ? \`"\${REFINED_PROMPT}"\` : 'refined by prompt-linter → prompt-refiner → code-generator'}</p>
+                <p className="text-xs text-green-600 font-mono mt-0.5">{REFINED_PROMPT ? \`"\${REFINED_PROMPT}"\` : 'refined by prompt-linter → prompt-refiner → code-generator'}</p>
               </div>
             </div>
             <div className="p-5 grow overflow-auto">

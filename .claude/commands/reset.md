@@ -41,9 +41,20 @@ Confirm when the demo is ready to run again.
 ```
 /reset                              ← clean slate before you go on stage
 
-/scaffold "Build a data table for members data."
-/guardrail "Build a data table that displays Georgia congressional members..."
-/place "DataTable"
+/scaffold "Build a search input for members data."
+→ navigate to /demos/search-input — naive component appears live
+
+/lint "Build a search input for members data."
+→ score 3-4/10 — gate catches what's missing
+
+/refine "Build a search input for members data. [add the flagged constraints]"
+→ score 8/10 — refined prompt ready to copy
+
+/guardrail "[refined prompt]"
+→ pipeline runs all 4 stages
+
+/place "SearchInput"
+→ optimized slot fills in, page hot-reloads live
 
 /reset                              ← ready for the next rehearsal or run
 ```

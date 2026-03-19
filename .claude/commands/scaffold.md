@@ -58,12 +58,18 @@ After the tool completes, display:
 ## Full Demo Sequence
 
 ```
-/scaffold "Build a data table for members data."
-→ navigate to /demos/data-table  ← audience sees naive component immediately
+/scaffold "Build a search input for members data."
+→ navigate to /demos/search-input  ← audience sees naive component immediately
 
-/guardrail "[prompt output from scaffold]"
+/lint "Build a search input for members data."
+→ score 3-4/10 — audience sees what's missing before code is written
+
+/refine "Build a search input for members data. [add the flagged constraints]"
+→ score 8/10 — refined prompt appears, ready to copy
+
+/guardrail "[refined prompt]"
 → pipeline runs all 4 stages, code appears in conversation
 
-/place "DataTable"
+/place "SearchInput"
 → optimized slot fills in, page hot-reloads live
 ```
