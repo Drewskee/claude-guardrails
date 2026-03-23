@@ -16,7 +16,7 @@
 # next.js
 /.next/
 /out/
-/docs
+
 # production
 /build
 
@@ -35,6 +35,9 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+
+# Claude Code local overrides (personal settings — never commit)
+.claude/settings.local.json
 
 # vercel
 .vercel

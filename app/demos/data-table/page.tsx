@@ -2,7 +2,7 @@ import DataTableNaive from '../../components/naive/DataTableNaive'
 import DataTableOptimized from '../../components/optimized/DataTableOptimized'
 
 const NAIVE_PROMPT = 'Build a data table for members data.'
-const REFINED_PROMPT = 'Build a sortable data table component with columns for full_name, party, chamber, and district, sourced from app/data/members-10.json, where full_name and party columns are sortable, de-duplicated by bioguide_id, with WCAG 2.1 AA keyboard and screen reader support.'
+const REFINED_PROMPT = ''
 
 export default function DataTableDemo() {
   return (
